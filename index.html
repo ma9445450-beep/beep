@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>دار الزمرد | متجر إلكتروني فاخر</title>
-  <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
-  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
-  <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
-  <link href="[https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap](https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap)" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
@@ -128,7 +128,7 @@
     const STORE_CONFIG = {
       name: "دار الزمرد",
       tagline: "مختارات فاخرة بلمسة عربية عصرية",
-      whatsappNumber: "9665XXXXXXXX", // ضع رقمك مع رمز الدولة بدون + أو مسافات
+      whatsappNumber: "201204376179",
       freeShippingSAR: 300,
       rates: {
         SAR: { symbol: "ر.س", factor: 1 },
@@ -285,4 +285,61 @@
     }
 
     function openModal(id) {
-      const
+      const p = PRODUCTS.find(item => item.id === id);
+      if (!p) return;
+      document.getElementById("modalEmoji").textContent = p.emoji;
+      document.getElementById("modalTitle").textContent = p.name;
+      document.getElementById("modalDesc").textContent = p.desc;
+      document.getElementById("modalPrice").textContent = formatPrice(p.priceSAR);
+      document.getElementById("modalAddBtn").onclick = () => {
+        addToCart(p.id);
+        closeModal();
+        toggleCart(true);
+      };
+      const modal = document.getElementById("quickModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeModal() {
+      const modal = document.getElementById("quickModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function checkoutWhatsApp() {
+      const entries = Object.entries(cart);
+      if (!entries.length) {
+        alert("أضف منتجًا إلى السلة أولًا.");
+        return;
+      }
+
+      const lines = entries.map(([id, qty]) => {
+        const p = PRODUCTS.find(item => item.id === Number(id));
+        return `• ${p.name} × ${qty} (${formatPrice(p.priceSAR * qty)})`;
+      }).join("\n");
+
+      const subtotalSAR = entries.reduce((sum, [id, qty]) => {
+        const p = PRODUCTS.find(item => item.id === Number(id));
+        return sum + p.priceSAR * qty;
+      }, 0);
+      const shippingSAR = subtotalSAR >= STORE_CONFIG.freeShippingSAR ? 0 : 25;
+
+      const name = document.getElementById("customerName").value.trim();
+      const city = document.getElementById("customerCity").value.trim();
+      const notes = document.getElementById("customerNotes").value.trim();
+
+      let msg = `مرحبًا، أود إتمام الطلب من ${STORE_CONFIG.name}:\n${lines}\nالشحن: ${shippingSAR === 0 ? "مجاني" : formatPrice(shippingSAR)}\nالإجمالي: ${formatPrice(subtotalSAR + shippingSAR)}`;
+      if (name) msg += `\nالاسم: ${name}`;
+      if (city) msg += `\nالعنوان: ${city}`;
+      if (notes) msg += `\nملاحظات: ${notes}`;
+
+      window.open(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    renderCategories();
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
