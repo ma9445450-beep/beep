@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>دار الزمرد | متجر إلكتروني فاخر</title>
+  <title>دار الزمرد | متجر المنتجات الرقمية</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,45 +30,25 @@
   </style>
 </head>
 <body class="bg-[#f6f5f0] text-stone-800 min-h-screen flex flex-col">
-  <div class="bg-emeraldDark text-amber-200 text-center text-sm py-2 px-4" id="shippingBanner">
-    شحن مجاني للطلبات فوق 300 ر.س — اطلب مباشرة عبر واتساب
+  <div class="bg-emeraldDark text-amber-200 text-center text-sm py-2 px-4">
+    تحميل فوري للمنتجات الرقمية بعد تأكيد الدفع عبر واتساب
   </div>
 
   <header class="bg-emeraldDark text-white sticky top-0 z-30 shadow">
     <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
       <div>
-        <h1 class="text-2xl font-extrabold text-amber-300" id="storeName">دار الزمرد</h1>
-        <p class="text-xs text-stone-200" id="storeTagline">مختارات فاخرة بلمسة عربية عصرية</p>
+        <h1 class="text-2xl font-extrabold text-amber-300">دار الزمرد</h1>
+        <p class="text-xs text-stone-200">متجر الكتب والمنتجات الرقمية</p>
       </div>
-
-      <div class="flex items-center gap-2">
-        <select id="currencySelect" onchange="changeCurrency(this.value)" class="bg-white/10 text-white border border-white/20 rounded-lg px-3 py-2 text-sm">
-          <option value="SAR" class="text-stone-900">ر.س (SAR)</option>
-          <option value="EGP" class="text-stone-900">ج.م (EGP)</option>
-          <option value="USD" class="text-stone-900">$ (USD)</option>
-        </select>
-
-        <button onclick="toggleCart(true)" class="bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold px-4 py-2 rounded-lg text-sm flex items-center gap-2">
-          <span>السلة</span>
-          <span id="cartCount" class="bg-emeraldDark text-white rounded-full px-2 py-0.5 text-xs">0</span>
-        </button>
-      </div>
+      <button onclick="toggleCart(true)" class="bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold px-4 py-2 rounded-lg text-sm flex items-center gap-2">
+        <span>السلة</span>
+        <span id="cartCount" class="bg-emeraldDark text-white rounded-full px-2 py-0.5 text-xs">0</span>
+      </button>
     </div>
   </header>
 
   <main class="max-w-6xl w-full mx-auto px-4 py-8 flex-1">
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-      <div class="flex flex-wrap gap-2" id="categories"></div>
-      <input
-        id="searchInput"
-        type="search"
-        oninput="renderProducts()"
-        placeholder="ابحث عن منتج..."
-        class="w-full md:w-72 bg-white border border-stone-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emeraldMain"
-      >
-    </div>
-
-    <section id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></section>
+    <section id="productsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></section>
   </main>
 
   <div id="cartDrawer" class="fixed inset-0 bg-black/50 z-40 hidden justify-end" onclick="if(event.target===this)toggleCart(false)">
@@ -78,16 +58,12 @@
           <h2 class="text-lg font-bold text-emeraldDark">سلة المشتريات</h2>
           <button onclick="toggleCart(false)" class="text-stone-500 hover:text-stone-900 text-xl font-bold">✕</button>
         </div>
-
         <div id="cartItems" class="space-y-3 text-sm"></div>
-
         <div class="mt-5 space-y-2.5 border-t pt-4">
-          <input id="customerName" type="text" placeholder="الاسم الكامل (اختياري)" class="w-full border rounded-lg px-3 py-2 text-sm">
-          <input id="customerCity" type="text" placeholder="المدينة / العنوان (اختياري)" class="w-full border rounded-lg px-3 py-2 text-sm">
-          <textarea id="customerNotes" rows="2" placeholder="ملاحظات التوصيل (اختياري)" class="w-full border rounded-lg px-3 py-2 text-sm"></textarea>
+          <input id="customerName" type="text" placeholder="الاسم (اختياري)" class="w-full border rounded-lg px-3 py-2 text-sm">
+          <input id="customerContact" type="text" placeholder="رقم واتساب أو بريد إلكتروني (اختياري)" class="w-full border rounded-lg px-3 py-2 text-sm">
         </div>
       </div>
-
       <div class="border-t pt-4 mt-5 space-y-3">
         <div class="flex justify-between font-bold text-base">
           <span>الإجمالي:</span>
@@ -103,126 +79,67 @@
     </aside>
   </div>
 
-  <div id="quickModal" class="fixed inset-0 bg-black/50 z-50 hidden items-center justify-center p-4" onclick="if(event.target===this)closeModal()">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4">
-      <div class="flex items-start justify-between gap-3">
-        <div id="modalEmoji" class="text-5xl"></div>
-        <button onclick="closeModal()" class="text-stone-400 hover:text-stone-800 text-xl font-bold">✕</button>
-      </div>
-      <h3 id="modalTitle" class="text-xl font-bold text-emeraldDark"></h3>
-      <p id="modalDesc" class="text-sm text-stone-600 leading-relaxed"></p>
-      <div class="flex items-center justify-between pt-2">
-        <span id="modalPrice" class="text-lg font-extrabold text-emeraldMain"></span>
-        <button id="modalAddBtn" class="bg-emeraldDark hover:bg-emeraldMain text-white px-5 py-2.5 rounded-xl text-sm font-bold">
-          أضف إلى السلة
-        </button>
-      </div>
-    </div>
-  </div>
-
   <footer class="bg-emeraldDark text-stone-300 text-center text-sm py-5 px-4">
-    <span id="footerStore">دار الزمرد</span> — جميع الحقوق محفوظة
+    دار الزمرد — جميع الحقوق محفوظة
   </footer>
 
   <script>
     const STORE_CONFIG = {
       name: "دار الزمرد",
-      tagline: "مختارات فاخرة بلمسة عربية عصرية",
       whatsappNumber: "201204376179",
-      freeShippingSAR: 300,
-      rates: {
-        SAR: { symbol: "ر.س", factor: 1 },
-        EGP: { symbol: "ج.م", factor: 13.2 },
-        USD: { symbol: "$", factor: 0.27 }
-      }
+      currencySymbol: "ج.م"
     };
 
     const PRODUCTS = [
-      { id: 1, name: "مبخرة عود ملكية", category: "عطور وبخور", priceSAR: 140, emoji: "🪔", desc: "تصميم نحاسي فاخر مناسب للمجالس والهدايا." },
-      { id: 2, name: "طقم فنجان قهوة ذهبي", category: "ضيافة", priceSAR: 190, emoji: "☕", desc: "طقم متكامل بلمسات ذهبية أنيقة." },
-      { id: 3, name: "عطر عنبر الليل", category: "عطور وبخور", priceSAR: 220, emoji: "🧴", desc: "تركيبة شرقية دافئة بثبات طويل." },
-      { id: 4, name: "صندوق هدايا الزمرد", category: "هدايا", priceSAR: 320, emoji: "🎁", desc: "تغليف فاخر جاهز للإهداء في المناسبات." },
-      { id: 5, name: "مفرش طاولة مطرز", category: "ضيافة", priceSAR: 165, emoji: "✨", desc: "خامة ناعمة بتطريز عربي متقن." },
-      { id: 6, name: "مجموعة شموع فانيلا", category: "هدايا", priceSAR: 95, emoji: "🕯️", desc: "رائحة هادئة تمنح المكان طابعًا مريحًا." }
+      {
+        id: 1,
+        name: "حزمة أوامر الذكاء الاصطناعي للتربية الخاصة وسهولة الوصول (SEN & Accessibility Prompt Pack)",
+        category: "كتب إلكترونية",
+        price: 500,
+        emoji: "📘",
+        desc: "20 أمراً جاهزاً للذكاء الاصطناعي مع أمثلة تطبيقية، للمعلمين والمعالجين وصناع المحتوى. يشمل: تخطيط IEP، الدعم السلوكي، تبسيط المحتوى، إمكانية الوصول الرقمي، والتواصل المهني. إصدار رقمي PDF."
+      },
+      {
+        id: 2,
+        name: "حزمة 120 تصميم وشم مؤقت للطباعة (Temporary Tattoo Designs)",
+        category: "تصاميم رقمية",
+        price: 350,
+        emoji: "🎨",
+        desc: "120 تصميماً (10 ثيمات: طبيعة، بحر، هندسي، مناسبات وغيرها) باللغتين العربية والإنجليزية. ملفات PNG شفافة + PDF جاهز للطباعة A4، مع ترخيص تجاري."
+      }
     ];
 
-    let currency = localStorage.getItem("emerald_currency") || "SAR";
-    let activeCategory = "الكل";
     let cart = JSON.parse(localStorage.getItem("emerald_cart") || "{}");
 
-    document.getElementById("storeName").textContent = STORE_CONFIG.name;
-    document.getElementById("storeTagline").textContent = STORE_CONFIG.tagline;
-    document.getElementById("footerStore").textContent = STORE_CONFIG.name;
-    document.getElementById("currencySelect").value = currency;
-    document.getElementById("shippingBanner").textContent =
-      `شحن مجاني للطلبات فوق ${STORE_CONFIG.freeShippingSAR} ر.س — اطلب مباشرة عبر واتساب`;
-
-    function formatPrice(priceSAR) {
-      const rate = STORE_CONFIG.rates[currency] || STORE_CONFIG.rates.SAR;
-      const val = (priceSAR * rate.factor).toFixed(currency === "USD" ? 2 : 0);
-      return `${val} ${rate.symbol}`;
-    }
-
-    function changeCurrency(nextCurrency) {
-      currency = nextCurrency;
-      localStorage.setItem("emerald_currency", currency);
-      renderProducts();
-      renderCart();
-    }
-
-    function renderCategories() {
-      const cats = ["الكل", ...new Set(PRODUCTS.map(p => p.category))];
-      document.getElementById("categories").innerHTML = cats.map(cat => `
-        <button
-          onclick="selectCategory('${cat}')"
-          class="px-4 py-2 rounded-xl text-sm font-bold transition ${
-            activeCategory === cat
-              ? "bg-emeraldDark text-amber-300"
-              : "bg-white text-stone-700 border border-stone-200 hover:border-emeraldMain"
-          }"
-        >${cat}</button>
-      `).join("");
-    }
-
-    function selectCategory(cat) {
-      activeCategory = cat;
-      renderCategories();
-      renderProducts();
+    function formatPrice(val) {
+      return `${val.toLocaleString()} ${STORE_CONFIG.currencySymbol}`;
     }
 
     function renderProducts() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const list = PRODUCTS.filter(p => {
-        const matchCat = activeCategory === "الكل" || p.category === activeCategory;
-        const matchQ = !q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
-        return matchCat && matchQ;
-      });
-
-      document.getElementById("productsGrid").innerHTML = list.map(p => `
-        <article class="bg-white rounded-2xl p-4 shadow-sm border border-stone-100 flex flex-col justify-between gap-4">
+      document.getElementById("productsGrid").innerHTML = PRODUCTS.map(p => `
+        <article class="bg-white rounded-2xl p-6 shadow-sm border border-stone-100 flex flex-col justify-between gap-4">
           <div>
-            <button onclick="openModal(${p.id})" class="w-full h-40 rounded-xl bg-[#eef3ee] grid place-items-center text-6xl mb-3 hover:scale-[1.01] transition">
+            <div class="w-full h-56 rounded-xl bg-[#eef3ee] grid place-items-center text-7xl mb-4">
               ${p.emoji}
-            </button>
-            <span class="text-xs text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full font-semibold">${p.category}</span>
-            <h3 class="text-lg font-bold text-emeraldDark mt-2">${p.name}</h3>
-            <p class="text-xs text-stone-500 mt-1 line-clamp-2">${p.desc}</p>
-          </div>
-
-          <div class="flex items-center justify-between gap-2 pt-2 border-t border-stone-100">
-            <strong class="text-emeraldMain text-base">${formatPrice(p.priceSAR)}</strong>
-            <div class="flex gap-2">
-              <button onclick="openModal(${p.id})" class="px-3 py-2 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs font-bold">معاينة</button>
-              <button onclick="addToCart(${p.id})" class="px-3.5 py-2 rounded-lg bg-emeraldDark hover:bg-emeraldMain text-white text-xs font-bold">أضف</button>
             </div>
+            <span class="text-xs text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full font-semibold">${p.category}</span>
+            <h3 class="text-lg font-bold text-emeraldDark mt-3">${p.name}</h3>
+            <p class="text-sm text-stone-600 mt-2 leading-relaxed">${p.desc}</p>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-3 border-t border-stone-100">
+            <strong class="text-emeraldMain text-lg">${formatPrice(p.price)}</strong>
+            <button onclick="addToCart(${p.id})" class="px-5 py-2.5 rounded-xl bg-emeraldDark hover:bg-emeraldMain text-white text-sm font-bold">
+              أضف إلى السلة
+            </button>
           </div>
         </article>
-      `).join("") || `<p class="col-span-full text-center text-stone-500 py-10">لا توجد منتجات مطابقة لبحثك.</p>`;
+      `).join("");
     }
 
     function addToCart(id) {
       cart[id] = (cart[id] || 0) + 1;
       saveAndRenderCart();
+      toggleCart(true);
     }
 
     function changeQty(id, delta) {
@@ -253,16 +170,16 @@
         return;
       }
 
-      let subtotalSAR = 0;
+      let total = 0;
       document.getElementById("cartItems").innerHTML = entries.map(([id, qty]) => {
         const p = PRODUCTS.find(item => item.id === Number(id));
         if (!p) return "";
-        subtotalSAR += p.priceSAR * qty;
+        total += p.price * qty;
         return `
           <div class="flex items-center justify-between gap-2 bg-stone-50 p-3 rounded-xl">
             <div>
               <div class="font-bold text-stone-800">${p.emoji} ${p.name}</div>
-              <div class="text-xs text-emeraldMain">${formatPrice(p.priceSAR * qty)}</div>
+              <div class="text-xs text-emeraldMain">${formatPrice(p.price * qty)}</div>
             </div>
             <div class="flex items-center gap-1.5">
               <button onclick="changeQty(${p.id}, -1)" class="w-7 h-7 rounded-lg bg-stone-200 font-bold">-</button>
@@ -273,9 +190,7 @@
         `;
       }).join("");
 
-      const shippingSAR = subtotalSAR >= STORE_CONFIG.freeShippingSAR ? 0 : 25;
-      document.getElementById("cartTotal").textContent =
-        `${formatPrice(subtotalSAR + shippingSAR)} (${shippingSAR === 0 ? "شحن مجاني" : "شامل الشحن"})`;
+      document.getElementById("cartTotal").textContent = formatPrice(total);
     }
 
     function toggleCart(open) {
@@ -284,60 +199,33 @@
       drawer.classList.toggle("flex", open);
     }
 
-    function openModal(id) {
-      const p = PRODUCTS.find(item => item.id === id);
-      if (!p) return;
-      document.getElementById("modalEmoji").textContent = p.emoji;
-      document.getElementById("modalTitle").textContent = p.name;
-      document.getElementById("modalDesc").textContent = p.desc;
-      document.getElementById("modalPrice").textContent = formatPrice(p.priceSAR);
-      document.getElementById("modalAddBtn").onclick = () => {
-        addToCart(p.id);
-        closeModal();
-        toggleCart(true);
-      };
-      const modal = document.getElementById("quickModal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-    }
-
-    function closeModal() {
-      const modal = document.getElementById("quickModal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-    }
-
     function checkoutWhatsApp() {
       const entries = Object.entries(cart);
       if (!entries.length) {
-        alert("أضف منتجًا إلى السلة أولًا.");
+        alert("أضف منتجًا إلى السلة أولاً.");
         return;
       }
 
       const lines = entries.map(([id, qty]) => {
         const p = PRODUCTS.find(item => item.id === Number(id));
-        return `• ${p.name} × ${qty} (${formatPrice(p.priceSAR * qty)})`;
+        return `• ${p.name} × ${qty} (${formatPrice(p.price * qty)})`;
       }).join("\n");
 
-      const subtotalSAR = entries.reduce((sum, [id, qty]) => {
+      const total = entries.reduce((sum, [id, qty]) => {
         const p = PRODUCTS.find(item => item.id === Number(id));
-        return sum + p.priceSAR * qty;
+        return sum + p.price * qty;
       }, 0);
-      const shippingSAR = subtotalSAR >= STORE_CONFIG.freeShippingSAR ? 0 : 25;
 
       const name = document.getElementById("customerName").value.trim();
-      const city = document.getElementById("customerCity").value.trim();
-      const notes = document.getElementById("customerNotes").value.trim();
+      const contact = document.getElementById("customerContact").value.trim();
 
-      let msg = `مرحبًا، أود إتمام الطلب من ${STORE_CONFIG.name}:\n${lines}\nالشحن: ${shippingSAR === 0 ? "مجاني" : formatPrice(shippingSAR)}\nالإجمالي: ${formatPrice(subtotalSAR + shippingSAR)}`;
+      let msg = `مرحبًا، أود شراء المنتج الرقمي من ${STORE_CONFIG.name}:\n${lines}\nالإجمالي: ${formatPrice(total)}`;
       if (name) msg += `\nالاسم: ${name}`;
-      if (city) msg += `\nالعنوان: ${city}`;
-      if (notes) msg += `\nملاحظات: ${notes}`;
+      if (contact) msg += `\nوسيلة التواصل: ${contact}`;
 
       window.open(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
-    renderCategories();
     renderProducts();
     renderCart();
   </script>
